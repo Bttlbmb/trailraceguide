@@ -145,6 +145,40 @@ addEventListener('hashchange',fromFragment);fromFragment();})();
     page.addEventListener('finisher-group-change', updateGroup);
     updateGroup();
   }
+
+  function fitClockTicks(axis) {
+    const width = axis.clientWidth;
+    if (!width) return;
+    const rowEnds = [], topLabels = [];
+    for (const label of axis.querySelectorAll('span[data-midnight]')) {
+      const x = width * parseFloat(label.style.getPropertyValue('--x')) / 100;
+      const half = label.offsetWidth / 2;
+      const left = Math.max(0, Math.min(x - half, width - 2 * half));
+      const right = left + 2 * half;
+      let row = rowEnds.findIndex(end => end + 6 <= left);
+      if (row === -1) row = rowEnds.length;
+      rowEnds[row] = right;
+      if (row === 0) topLabels.push({left, right});
+      label.style.marginLeft = (left + half - x) + 'px';
+      label.style.setProperty('--clock-label-row', row);
+    }
+    axis.style.setProperty('--clock-label-rows', rowEnds.length);
+    for (const label of axis.querySelectorAll('span:not([data-midnight])')) {
+      const half = label.offsetWidth / 2;
+      const x = label.offsetLeft;
+      const crowded = topLabels.some(({left, right}) => x - half < right + 6 && x + half > left - 6);
+      label.style.visibility = label.nextElementSibling.style.visibility = crowded ? 'hidden' : '';
+    }
+  }
+
+  const clockAxes = Array.from(document.querySelectorAll('.clock-ticks:has([data-midnight])'));
+  if (clockAxes.length) {
+    const observer = new ResizeObserver(entries => {
+      requestAnimationFrame(() => entries.forEach(({target}) => fitClockTicks(target)));
+    });
+    clockAxes.forEach(axis => observer.observe(axis));
+    document.fonts.ready.then(() => clockAxes.forEach(fitClockTicks));
+  }
 })();
 
 (function(){
@@ -222,24 +256,6 @@ function leg(i){rows.forEach(function(r){r.setAttribute('aria-pressed',+r.datase
 rows.forEach(function(r){r.addEventListener('click',function(){leg(+r.dataset.leg)})});
 ph.querySelectorAll('.ph-hit').forEach(function(r){r.addEventListener('click',function(){leg(+r.dataset.leg)})});
 if(list)leg(+list.dataset.slow);
-var pt=document.getElementById('p-time');
-/* Keep the day change legible as the visible clock or its available width changes. */
-var clockObserver=new ResizeObserver(function(entries){
- entries.forEach(function(entry){
-  if(!entry.contentRect.width)return;
-  var axis=entry.target;
-  var midnights=Array.from(axis.querySelectorAll('[data-midnight]'),function(tick){return tick.getBoundingClientRect()});
-  axis.querySelectorAll('span:not([data-midnight])').forEach(function(tick){
-   var bounds=tick.getBoundingClientRect();
-   var crowded=midnights.some(function(mid){return bounds.left<mid.right+6 && mid.left<bounds.right+6});
-   tick.style.visibility=crowded?'hidden':'';
-   tick.nextElementSibling.style.visibility=crowded?'hidden':'';
-  });
- });
-});
-pt.querySelectorAll('.clock-ticks').forEach(function(axis){
- if(axis.querySelector('[data-midnight]'))clockObserver.observe(axis);
-});
 })();
 
 (() => {
