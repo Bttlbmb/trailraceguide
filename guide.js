@@ -102,7 +102,7 @@ addEventListener('hashchange',fromFragment);fromFragment();})();
         track.window.style.width = (b - a) + '%';
       }
       chips.forEach((button, index) => button.setAttribute('aria-pressed', selected === index));
-      for (const heading of medians) heading.textContent = chip ? 'Field median' : 'Median';
+      for (const heading of medians) heading.textContent = chip ? 'Half of all finished by' : 'Half finished by';
       for (const heading of averages) heading.textContent = chip ? 'Field average' : 'Average';
       for (const heading of headings) heading.textContent = chip ? chip.textContent : 'Middle 80%';
       if (clear) clear.hidden = !chip;
