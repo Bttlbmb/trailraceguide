@@ -3,7 +3,8 @@
   --ink: #16323f;
   --page-muted: #486672;
   --green: #2f7a57;
-  --green-text: #286f4e;                       /* green text on the calendar band: 5.2:1 */
+  --green-text: #206a46;                  /* the one green for text, 6.3:1 on white and 5.9:1 on the calendar band */
+  --fs-12:12px;--fs-13:13px;--fs-14:14px;--fs-15:15px;--fs-17:17px;--fs-19:19px;--fs-22:22px;--fs-24:24px;--fs-25:25px;--fs-26:26px;--fs-27:27px;--fs-34:34px;
   --line: #cfdfe6;
   --page-width: 1440px;
   --compact-content-gutter: max(16px, calc((100% - 787px) / 2));
@@ -12,14 +13,14 @@
   --table-label-size: 12px;
 }
 * { box-sizing: border-box; }
-body { margin: 0; color: var(--ink); font: 14px/1.45 'Avenir Next','Helvetica Neue',sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; color: var(--ink); font: var(--fs-14)/1.45 'Avenir Next','Helvetica Neue',sans-serif; -webkit-font-smoothing: antialiased; }
 .site-frame { max-width: var(--page-width); margin-inline: auto; }
 .page-wrap { padding-inline: var(--page-gutter); }
 .page-title { margin: 0; font: 400 clamp(29px, 8vw, 34px)/1.1 'Iowan Old Style','Palatino','Georgia',serif; letter-spacing: -.01em; }
 .page-intro { padding-top: 22px; background: #e3f0f8; }
 .site-bar { background: #fff; border-bottom: 1px solid var(--line); }
 .site-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 0 16px; min-height: 49px; }
-.site-wordmark { display: inline-flex; align-items: center; gap: 9px; font: 400 20px 'Iowan Old Style','Palatino','Georgia',serif; letter-spacing: .01em; white-space: nowrap; }
+.site-wordmark { display: inline-flex; align-items: center; gap: 9px; font: 400 var(--fs-19) 'Iowan Old Style','Palatino','Georgia',serif; letter-spacing: .01em; white-space: nowrap; }
 .site-wordmark .mk { display: block; width: 24px; height: 24px; flex: none; }
 a.site-wordmark { color: inherit; text-decoration: none; }
 a.site-wordmark:hover { text-decoration: underline; }
@@ -30,16 +31,16 @@ a.site-wordmark:hover { text-decoration: underline; }
 .site-wordmark {flex-shrink:0}
 .course-nav {flex:1;min-width:0;position:relative;display:flex;justify-content:flex-end}
 .course-inline,.course-list {display:flex;align-items:center;gap:6px}
-.course-nav span {font-size:13px;font-weight:600;margin-right:5px}
+.course-nav span {font-size:var(--fs-13);font-weight:600;margin-right:5px}
 /* courses without a guide yet are plain text; only a real link keeps its box */
 .course-inline {width:max-content;max-width:100%;flex-wrap:wrap;align-items:flex-start;gap:7px 14px;padding-block:7px}
 /* Keep the wrapped links measurable at the available width while the dropdown is shown. */
 .course-nav:not(.courses-fit) .course-inline {
   position:absolute;inset:0 0 auto auto;visibility:hidden;overflow:clip
 }
-.course-nav :is(a,button,summary) {font:600 13px/1.2 'Avenir Next','Helvetica Neue',sans-serif;color:#245e45;background:#f7faf8;border:1px solid #6b8a7b;
+.course-nav :is(a,button,summary) {font:600 var(--fs-13)/1.2 'Avenir Next','Helvetica Neue',sans-serif;color:var(--green-text);background:#f7faf8;border:1px solid #6b8a7b;
   border-radius:6px;padding:7px 10px;white-space:nowrap;text-decoration:none}
-.course-nav em.no-guide {font-style:normal;font-size:13px;color:var(--page-muted)}
+.course-nav em.no-guide {font-style:normal;font-size:var(--fs-13);color:var(--page-muted)}
 .course-inline > span.no-guide-label {margin-left:10px;font-weight:500;color:var(--page-muted)}
 .course-nav details {position:relative}
 .course-nav.courses-fit details {display:none}
@@ -62,26 +63,26 @@ a.site-wordmark:hover { text-decoration: underline; }
   .course-nav.courses-fit details {display:block}
 }
 @media (width < 1240px) {
-  .page-title { font-size:27px; }
+  .page-title { font-size:var(--fs-27); }
 }
 @media (max-width: 575px) {
   .site-bar-inner { gap:6px; }
 }
 @media (max-width: 359px) {
   .site-bar-inner {padding-inline:10px;flex-wrap:wrap}
-  .site-bar-inner .site-wordmark {font-size:18px;gap:5px}
+  .site-bar-inner .site-wordmark {font-size:var(--fs-17);gap:5px}
   .course-nav summary {padding-inline:7px}
 }
 
 body { background: var(--page-surround); }
-.companion { max-width: 800px; margin: auto; padding-block: 30px 48px; font-size: 16px; line-height: 1.55; }
+.companion { max-width: 800px; margin: auto; padding-block: 30px 48px; font-size: var(--fs-15); line-height: 1.55; }
 .companion .page-title { margin-bottom: 8px; }
-.companion h2 { margin-block: 32px 8px; font: 400 1.6rem/1.15 'Iowan Old Style','Palatino','Georgia',serif; color: var(--ink); }      /* the serif headings of the guides (29 Nov 2026, W3) */
+.companion h2 { margin-block: 32px 8px; font: 400 var(--fs-25)/1.15 'Iowan Old Style','Palatino','Georgia',serif; color: var(--ink); }      /* the serif headings of the guides (29 Nov 2026, W3) */
 .companion p { margin-block: 0 12px; }
 .companion a { color: #206a46; text-decoration-thickness: 1px; text-underline-offset: 3px; }      /* the guides' link green, not the browser's blue */
 .relay-table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
 .relay-table th, .relay-table td { text-align: left; padding: .48em .6em; border-bottom: 1px solid #afc7bc; }
-.relay-table th { font: 600 11.5px/1.2 'Avenir Next','Helvetica Neue',sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #4f6c78; }
+.relay-table th { font: 600 var(--fs-13)/1.2 'Avenir Next','Helvetica Neue',sans-serif; color: var(--page-muted); }      /* the labels' voice: sentence case, semibold, muted (29 Nov 2026, T3) */
 .relay-table :is(th, td):first-child { padding-left: 0; }
 .relay-table :is(th, td):last-child { padding-right: 0; }
 .relay-table :is(th, td):last-child { text-align: right; white-space: nowrap; }
