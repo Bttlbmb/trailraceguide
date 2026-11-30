@@ -53,7 +53,7 @@ addEventListener('hashchange',fromFragment);fromFragment();})();
       };
     });
     return {section, chips, lanes, clear, tracks, marks: section.querySelectorAll('.finish-picked'),
-            medians: section.querySelectorAll('.median-heading'), averages: section.querySelectorAll('.average-heading'), headings: section.querySelectorAll('.range-heading')};
+            averages: section.querySelectorAll('.average-heading'), headings: section.querySelectorAll('.range-heading')};
   });
   let selected = null;
 
@@ -63,7 +63,7 @@ addEventListener('hashchange',fromFragment);fromFragment();})();
   }
 
   function paint() {
-    for (const {section, chips, lanes, clear, tracks, marks, medians, averages, headings} of layouts) {
+    for (const {section, chips, lanes, clear, tracks, marks, averages, headings} of layouts) {
       const {lo: axisStart, hi: axisEnd} = section.dataset;
       const position = hours => Math.max(0, Math.min(100, (hours - axisStart) / (axisEnd - axisStart) * 100));
       const chip = chips[selected];
@@ -102,7 +102,6 @@ addEventListener('hashchange',fromFragment);fromFragment();})();
         track.window.style.width = (b - a) + '%';
       }
       chips.forEach((button, index) => button.setAttribute('aria-pressed', selected === index));
-      for (const heading of medians) heading.textContent = chip ? 'Half of all finished by' : 'Half finished by';
       for (const heading of averages) heading.textContent = chip ? 'Field average' : 'Average';
       for (const heading of headings) heading.textContent = chip ? chip.textContent : 'Middle 80%';
       if (clear) clear.hidden = !chip;
