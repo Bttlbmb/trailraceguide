@@ -224,6 +224,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .lifted .past-tag { display: inline-block; margin-left: 8px; padding: 2px 7px; border-radius: 8px; background: #16323f14; color: var(--page-muted); font: 600 var(--fs-12)/1.3 'Avenir Next','Helvetica Neue',sans-serif; vertical-align: 2px; }
 
 .cfold { display: none; }
+.month.first { border-top: 0 !important; }
 
 /* ===== controls.css ===== */
 /* option look shared by the phone sheet and the desktop controls; selected = solid green, set by the script (class sel) */
@@ -495,7 +496,7 @@ input:focus-visible ~ .ring { outline: 2px solid var(--green); outline-offset: 0
   var okC = function (e, s) { return !s.c.size || e.countries.some(function (c) { return s.c.has(c); }); };
   var okM = function (e, s) { return !s.m.size || s.m.has(e.mk); };
   var okD = function (e, s) { return !s.d.size || e.races.some(function (r) { return s.d.has(r.step); }); };
-  var inWindow = function (e) { return e.end >= today && e.start <= limit; };
+  var inWindow = function (e) { return e.start >= today && e.start <= limit; };   // an event that has started is of no use for preparing; it stays one search or "Show all" away
   var windowOn = function (s) { return !showAll && !s.c.size && !s.d.size && !s.m.size && !query.length && events.some(inWindow); };
   var okW = function (e, s) { return !windowOn(s) || inWindow(e); };
   var okQ = function (e) { return query.every(function (t) { return e.words.some(function (w) { return w.indexOf(t) === 0; }); }); };
@@ -533,7 +534,8 @@ input:focus-visible ~ .ring { outline: 2px solid var(--green); outline-offset: 0
       var lo = Math.min.apply(null, kms), hi = Math.max.apply(null, kms);
       e.summary.textContent = (matching.length === all ? plural(all, 'race') : matching.length + ' of ' + all + ' races') + ', ' + (lo === hi ? fmt(lo) : fmt(lo) + '–' + fmt(hi)) + ' km';
     });
-    sections.forEach(function (s) { s.hidden = !s.querySelector('.ev:not([hidden])'); });
+    var firstSec = true;
+    sections.forEach(function (s) { s.hidden = !s.querySelector('.ev:not([hidden])'); s.classList.toggle('first', !s.hidden && firstSec); if (!s.hidden) firstSec = false; });
 
     // option counts follow the other active filters
     inputs.forEach(function (i) {
@@ -577,7 +579,7 @@ input:focus-visible ~ .ring { outline: 2px solid var(--green); outline-offset: 0
     // the "later events" line, and the "Past" tag on an event that has ended
     var hiddenN = events.filter(function (e) { return !inWindow(e) && okC(e, S) && okM(e, S) && okD(e, S) && okQ(e); }).length;
     moreEl.hidden = !windowOn(S) || !hiddenN;
-    $('#more-t').textContent = 'Showing the next ten months. ' + hiddenN + ' later ' + (hiddenN === 1 ? 'event' : 'events') + ' and past editions ' + (hiddenN === 1 ? 'is' : 'are') + ' hidden.';
+    $('#more-t').textContent = 'Showing events that start in the next ten months. ' + hiddenN + (hiddenN === 1 ? ' other event is' : ' other events are') + ' hidden: later ones, ones under way and past editions.';
     calendar.classList.toggle('lifted', !windowOn(S));
     if (ne === 0) {
       recoverEl.innerHTML = '';
