@@ -268,6 +268,7 @@ input:focus-visible ~ .ring { outline: 2px solid var(--green); outline-offset: 0
   .main { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
   .main .month { grid-template-columns: 118px minmax(0, 1fr); column-gap: clamp(12px, 1.6vw, 22px); }
   .month h3 { padding-top: 23px; }        /* the label stands on the first line of the first row (F1) */
+  .main .month h3 { position: sticky; top: 14px; align-self: start; }        /* the month label stays in the left column while its rows scroll past (Q1, 3 Dec 2026) */
   .ev-row .race-date { padding-top: 6px; }
   .ev-row .ev-title { padding-top: 3px; }
   .ev-row .fin { padding-top: 4px; }
@@ -329,15 +330,18 @@ input:focus-visible ~ .ring { outline: 2px solid var(--green); outline-offset: 0
 @media (min-width: 1001px) and (max-width: 1239px) {
   .main .month { display: block; }
   .main .month h3 { padding: 14px 0 4px; }        /* the month's rule is above it (F2) */
+  .main .month h3 { top: 0; z-index: 3; align-self: auto; background: var(--green-band); }        /* above its rows the label needs a solid ground while they slide under it */
+  html { scroll-padding-top: 52px; }        /* a row scrolled into view (focus, a race chip) stays clear of the label */
 }
 
 /* ===== phone.css ===== */
 /* phone and tablet (up to 1000 px): sticky bar, full-height sheet, light list rows */
 @media (max-width: 1000px) {
-  html { scroll-padding-top: 72px; }
+  html { scroll-padding-top: 112px; }        /* the sticky bar (58 px) and the month label (about 40 px) */
   .month, .calendar-head { display: block; }
   .calendar-head h2 { margin-bottom: 0; font-size: var(--fs-17); }
   .month h3 { margin-top: 0; padding: 16px 0 7px; }        /* the month's rule is above it (F2) */
+  .month h3 { position: sticky; top: 57px; z-index: 3; background: var(--green-band); }        /* Q1 (3 Dec 2026): the month stays under the bar (56 px + 1 px border) while its rows scroll under it */
   .page-wrap.calendar { --g: var(--page-gutter); padding-inline: var(--g); padding-block: 0 28px; }
   .calendar-head { padding-top: 14px; }
   .ch-title { min-height: 44px; margin-block: -6px 0; }
