@@ -40,6 +40,12 @@ a.site-wordmark:hover { text-decoration: underline; }
 }
 .course-nav :is(a,button,summary) {font:600 var(--fs-13)/1.2 'Avenir Next','Helvetica Neue',sans-serif;color:var(--green-text);background:#f7faf8;border:1px solid #6b8a7b;
   border-radius:8px;padding:7px 10px;white-space:nowrap;text-decoration:none}
+/* the buttons are the event's courses: a quiet label before them, the organiser's distance under each name, this course filled and not a link (3 Dec 2026) */
+.course-nav a {display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding-block:5px}
+.course-nav a small {font:400 var(--fs-12)/1.2 'Avenir Next','Helvetica Neue',sans-serif;color:var(--page-muted);margin-top:1px}
+.course-nav a.cur {background:var(--green-text);border-color:var(--green-text);color:#fff}
+.course-nav a.cur small {color:#e4f1e9}
+.course-inline > span.course-label {align-self:center;margin-right:-6px;font-weight:500;color:var(--page-muted)}
 .course-nav em.no-guide {font-style:normal;font-size:var(--fs-13);color:var(--page-muted)}
 .course-inline > span.no-guide-label {margin-left:10px;font-weight:500;color:var(--page-muted)}
 .course-inline > span.no-guide-label,.course-inline > em.no-guide {align-self:center}.course-inline > em.no-guide {margin-left:-8px}      /* the row is top-aligned for wrapping links; the plain-text note sits on the links' centre line (29 Nov 2026) */
