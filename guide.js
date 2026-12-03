@@ -219,8 +219,15 @@ function stackSun(){ph.querySelectorAll('.solar-labels').forEach(function(row){
   if(line){sp.classList.add('low');two=true}
   end[line]=r.right});
  row.classList.toggle('two',two)})}
-function fitLabels(){clampAxes();thinAxes();stackSun()}
+/* the quarter block's km axis: a label that would touch the next one is left out, its tick stays */
+function thinQuarterAxes(){ph.querySelectorAll('.qax').forEach(function(ax){
+ var ts=Array.from(ax.querySelectorAll('.qtl'));ts.forEach(function(t){t.style.visibility=''});
+ if(!ax.getBoundingClientRect().width)return;
+ for(var i=ts.length-1;i>0;i--){var a=ts[i-1].getBoundingClientRect(),b=ts[i].getBoundingClientRect();if(a.right+4>b.left)ts[i-1].style.visibility='hidden'}})}
+function fitLabels(){clampAxes();thinAxes();thinQuarterAxes();stackSun()}
 fitLabels();addEventListener('resize',fitLabels);addEventListener('load',fitLabels);
+/* the Women and Men charts are hidden until chosen, so their labels are fitted when the switch changes */
+var fit=document.getElementById('fit');if(fit)fit.addEventListener('finisher-group-change',fitLabels);
 var compact=matchMedia('(width < 1240px)'),index=ph.querySelectorAll('.pidx a');
 var parts=Array.from(index,function(a){return document.getElementById(a.getAttribute('href').slice(1))});
 function showFragment(){
