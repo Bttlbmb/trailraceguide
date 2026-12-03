@@ -287,11 +287,11 @@ input:focus-visible ~ .ring { outline: 2px solid var(--green); outline-offset: 0
   .race-start { grid-column: 1; }
   .race-figures b { grid-column: 3; justify-self: end; padding-right: clamp(8px, 1.4vw, 20px); }
   .race-climb { grid-column: 4; justify-self: end; }
-  .race-note { grid-column: 2; grid-row: 2; margin-top: 2px; }
+  .race-note { grid-column: 2; grid-row: 1; align-self: start; margin-top: 24px; }        /* in the name's own row, right under the name: no extra row to leave a gap when the place wraps */
   .race-pad { display: none; }
   .race-start time.same-day, .race-start .from { display: none; }        /* S1: the Start label says "from"; the event's own single date is in its header */
   .race-start time.same-day + .start-place { margin-top: 0; }
-  .race.ev-grid::after { content: ''; grid-column: 5; grid-row: 1; justify-self: end; align-self: center; width: 8px; height: 8px; margin-right: 8px; border: solid #2f7a5799; border-width: 2px 2px 0 0; transform: rotate(45deg); }        /* S4: the row is a link */
+  .race.ev-grid::after { content: ''; grid-column: 5; grid-row: 1; justify-self: end; align-self: start; width: 8px; height: 8px; margin: 7px 8px 0 0; border: solid #2f7a5799; border-width: 2px 2px 0 0; transform: rotate(45deg); }        /* S4: the row is a link */
   .race:hover::after, .race:focus-visible::after { border-color: #206a46; }
   .no-guide { display: none; }        /* S3: the races without a guide are muted rows of the table */
   .ng-rows { display: block; margin-top: 8px; }
@@ -353,6 +353,10 @@ input:focus-visible ~ .ring { outline: 2px solid var(--green); outline-offset: 0
   .page-intro .page-title { font-size: var(--fs-26); }
   .page-intro p { margin-top: 2px; font-size: var(--fs-14); }
   .page-intro + svg { height: 26px !important; }
+}
+/* 1440 px and wider: more room for the Start column, so most places stand on one line ("Santa Lucía de Tirajana"; 3 Dec 2026) */
+@media (min-width: 1440px) {
+  .ev-grid { grid-template-columns: 140px minmax(190px, 1fr) 262px 80px 28px; }        /* the page frame stops at 1440 px, so the name column is 351 px here: the longest event name (337) and the longest distance list (260) fit */
 }
 /* 1001 to 1239 px: the list is narrow, so the month label goes above its rows (as on the phone) */
 @media (min-width: 1001px) and (max-width: 1239px) {
