@@ -49,13 +49,15 @@ a.site-wordmark:hover { text-decoration: underline; }
 .course-inline a + a {border-left:1px solid var(--line)}
 .course-inline > span.course-label {align-self:center;margin:0 18px 0 0;font-weight:400;color:var(--page-muted)}
 .course-nav em.no-guide {font-style:normal;font-size:var(--fs-13);color:var(--page-muted)}
-.course-inline > span.no-guide-label {margin-left:10px;font-weight:500;color:var(--page-muted)}
-.course-inline > span.no-guide-label,.course-inline > em.no-guide {align-self:center}.course-inline > em.no-guide {margin-left:-8px}      /* the row is top-aligned for wrapping links; the plain-text note sits on the links' centre line (29 Nov 2026) */
+.course-inline > span.no-guide-label {margin-left:18px;font-weight:500;color:var(--page-muted)}
+.course-inline > span.no-guide-label,.course-inline > em.no-guide {align-self:center}.course-inline > em.no-guide {margin-left:6px}      /* the row is top-aligned for wrapping links; the plain-text note sits on the links' centre line (29 Nov 2026) */
 .course-nav details {position:relative}
 .course-nav.courses-fit details {display:none}
 .course-nav summary {display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;list-style:none}
 /* the chooser is a soft tinted tab, not an outlined button (29 Nov 2026, P4 B): 34 px drawn inside the 44 px target by a transparent 5 px border top and bottom */
 .course-nav summary {border:0;border-block:5px solid transparent;background:#edf4f0;background-clip:padding-box;border-radius:8px;padding:0 14px}
+.course-nav summary {max-width:min(48vw,220px)}
+.course-nav summary .cur-name {margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .course-nav summary::-webkit-details-marker {display:none}
 .course-nav summary:after {content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
 .course-nav details[open] summary:after {transform:translateY(2px) rotate(225deg)}
