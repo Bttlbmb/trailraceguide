@@ -493,6 +493,11 @@ input:focus-visible ~ .ring { outline: 2px solid var(--green); outline-offset: 0
 /* phone (up to 600 px, 2 Dec 2026): the row says how many races it holds, the hero gives the list room, the notes move under the list */
 @media (max-width: 600px) {
   .ev-grid.ev-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .ev-row > .ev-title { grid-column: 1 / -1; margin-top: 2px; }        /* the pill sits beside the date, so the name and the distances use the whole width (4 Dec 2026) */
+  .ev-row > .chev { grid-row: 1; align-self: center; margin-block: -4px; }
+  .m-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 14px; overflow: visible; }        /* country and distance list wrap as units: no line ends on a dot or leaves "161 km" alone */
+  .m-meta .msep { display: none; }
+  .m-meta .mk { white-space: nowrap; }
   .ev-row > .chev { display: inline-flex; align-items: center; gap: 5px; width: auto; height: auto; padding: 5px 9px 5px 11px; border: 1px solid #6b8a7b; border-radius: 15px; background: #fff; color: var(--green-text); font: 600 var(--fs-13)/1 'Avenir Next','Helvetica Neue',sans-serif; white-space: nowrap; }
   .ev-row > .chev .n { display: inline; }
   .ev-row > .chev svg { width: 12px; height: 12px; transition: transform .2s; }
