@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no"><link rel="canonical" href="https://trailraceguide.com/"><meta property="og:url" content="https://trailraceguide.com/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Trail Race Guide | Course Profiles, Finish Times &amp; Race Comparisons</title><meta name="description" content="Explore trail races by course, climb, finish times and race-day weather. Compare each with races of similar distance and elevation gain."><meta property="og:site_name" content="Trail Race Guide"><meta property="og:image" content="https://trailraceguide.com/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Trail Race Guide: course, finish times and race-day weather from past editions"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://trailraceguide.com/share.png"><meta name="twitter:image:alt" content="Trail Race Guide: course, finish times and race-day weather from past editions"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://trailraceguide.com/#website","name":"Trail Race Guide","url":"https://trailraceguide.com/"}]</script><style>:root{--green-band:#e4f1e9;--page-surround:#f9fcfc}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><link rel="canonical" href="https://trailraceguide.com/"><meta property="og:url" content="https://trailraceguide.com/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><title>Trail Race Guide | Course Profiles, Finish Times &amp; Race Comparisons</title><meta name="description" content="Explore trail races by course, climb, finish times and race-day weather. Compare each with races of similar distance and elevation gain."><meta property="og:site_name" content="Trail Race Guide"><meta property="og:image" content="https://trailraceguide.com/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Trail Race Guide: course, finish times and race-day weather from past editions"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://trailraceguide.com/share.png"><meta name="twitter:image:alt" content="Trail Race Guide: course, finish times and race-day weather from past editions"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://trailraceguide.com/#website","name":"Trail Race Guide","url":"https://trailraceguide.com/"}]</script><style>:root{--green-band:#e4f1e9;--page-surround:#f9fcfc}
 :root {
   --ink: #16323f;
   --page-muted: #486672;
@@ -132,7 +132,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .ev-head::after { content: ''; position: absolute; inset: 0 -8px; border-radius: 10px; }
 .js .ev-head { cursor: pointer; }
 .js .ev-head::after { transition: background .15s; }
-.js .ev-head:hover::after { background: #ffffff50; }
+@media (hover: hover) { .js .ev-head:hover::after { background: #ffffff50; } }        /* a touch screen keeps :hover after a tap, which left a pale card on the tapped row (4 Dec 2026) */
 .ev-head:focus-visible { outline: none; }
 .ev-head:focus-visible::after { outline: 2px solid var(--green); }
 .ev-name { display: block; font: 400 var(--fs-19)/1.2 'Iowan Old Style','Palatino','Georgia',serif; }
@@ -453,11 +453,13 @@ input:focus-visible ~ .ring { outline: 2px solid var(--green); outline-offset: 0
   .msep { display: inline-block; width: 1px; height: 12px; margin: 0 8px; vertical-align: -1px; background: #16323f55; }
   .mk { font-variant-numeric: tabular-nums; }
 
-  .ev.open { margin: 6px 0 10px; padding-left: 12px; border-left: 3px solid var(--green); }        /* an open event is one group: a rail down its title and races (2 Dec 2026, A2b); square, like every other line here */
+  .ev.open { margin: 6px calc(-1 * var(--g)) 10px; padding: 0 var(--g) 4px; background: #ffffffb3; border-block: 1px solid #16323f1a; }        /* an open event is one group on a lighter band that runs edge to edge; the text keeps its place when it opens (4 Dec 2026, J2) */
+  .ev.open .race.ev-grid { border-top-color: #16323f1f; }
   .panel { margin: 0 0 6px; }
   .pmeta { display: block; margin: 2px 0 2px; color: var(--page-muted); font-size: var(--fs-13); font-weight: 600; }
   .race.ev-grid { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: center; text-align: left; min-height: 48px; margin-top: 0; padding: 10px 34px 10px 0; border: 0; border-top: 1px solid #16323f14; border-radius: 0; background: none; }      /* a race is a row of text, not a box (F6) */
-  .race:hover, .race:focus-visible { background: #ffffff55; }
+  .race:focus-visible { background: #ffffff55; }
+  @media (hover: hover) { .race:hover { background: #ffffff55; } }
   .race-pad { display: none; }
   .race .race-name { order: 0; font-weight: 600; font-size: var(--fs-15); line-height: 1.2; text-decoration: none; }
   .race-figures { order: 1; display: flex; flex-wrap: wrap; gap: 0; margin-top: 1px; color: var(--page-muted); font-size: var(--fs-13); line-height: 1.3; font-weight: 400; }
