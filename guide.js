@@ -189,9 +189,13 @@ function show(b){var p=document.getElementById(b.getAttribute('aria-controls')),
 document.addEventListener('click',function(e){var b=e.target.closest('.qm');
  if(b){(open&&open.btn===b)?close(true):show(b);return}
  if(e.target.closest('.sx-pop .x')){close(true);return}
- if(e.target.closest('.sx-pop a[href^="#foot-"]')){close(false);return}
+ var fa=e.target.closest('.sx-pop a[href^="#foot-"]');if(fa){close(false);openFoot(fa.getAttribute('href').slice(1));return}
  if(open&&!e.target.closest('.sx-pop')){var a=document.activeElement;close(!a||a===document.body||open.pop.contains(a))}});      // outside click: focus goes back to the ? unless the click landed on something focusable
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close(true)});
+/* the footer's entries are folded rows: the one a link or the address points to opens (5 Dec 2026, G1) */
+function openFoot(id){var d=document.getElementById(id);if(d&&d.matches('details.fd'))d.open=true}                  /* the browser's own jump to #id then lands on the opened row */
+addEventListener('hashchange',function(){openFoot(location.hash.slice(1))});
+openFoot(location.hash.slice(1));
 })();
 
 (function(){
@@ -233,7 +237,7 @@ var parts=Array.from(index,function(a){return document.getElementById(a.getAttri
 function showFragment(){
  var h=location.hash.slice(1);if(!h)return;
  var foot=h.replace(/^pfoot-/,'foot-');
- if(!compact.matches){var d=h.startsWith('pfoot-')&&document.getElementById(foot);if(d)d.scrollIntoView({block:'center'});return}
+ if(!compact.matches){var d=h.startsWith('pfoot-')&&document.getElementById(foot);if(d){if(d.matches('details'))d.open=true;d.scrollIntoView({block:'center'})}return}
  var target=foot.startsWith('foot-')?document.getElementById('p'+foot):document.getElementById(h==='women'||h==='men'?'p-time':(/^(course|time|weather)$/.test(h)?'p-'+h:''));
  if(!target)return;
  if(target.matches('details')){target.open=true;target.scrollIntoView({block:'center'})}else target.scrollIntoView({block:'start'});
