@@ -92,6 +92,9 @@ a.site-wordmark:hover { text-decoration: underline; }
   .site-bar-inner { gap:6px 18px; }        /* 18 px of air between the wordmark and the chooser (8 Dec 2026, H2) */
   .page-title .tn:first-child { font-size: var(--fs-14); }
 }
+@media (max-width: 380px) {
+  .course-nav summary .cur-word {display:none}        /* the closed chooser is too wide for 360 px with the word: the name and the chevron stay, the label names the control (8 Dec 2026, W1) */
+}
 @media (max-width: 359px) {
   .site-bar-inner {padding-inline:10px;flex-wrap:wrap}
   .site-bar-inner .site-wordmark {font-size:var(--fs-17);gap:5px}
@@ -314,7 +317,7 @@ footer.foot{margin-top:28px;padding:24px 56px 32px}
 .lane:focus-visible{outline:2px solid var(--green);outline-offset:1px}
 /* masthead: the title block and the route picture share the top band */
 .mast{display:grid;grid-template-columns:minmax(0,1fr) min(42%,430px);gap:0 clamp(18px,4vw,48px);align-items:start;padding-bottom:10px}
-.mast .sub{color:var(--page-muted);margin-top:4px}
+.mast .sub{color:var(--page-muted);margin-top:10px}        /* 10 px under the title, as in the T1 mock-up (8 Dec 2026, W2) */
 .course-edition{margin:4px 0 0;font-size:var(--fs-13);line-height:1.45;color:var(--page-muted)}      /* the caption under the figures: measured, then the organiser's totals */
 .course-edition .nb{white-space:nowrap}
 .mfx{display:none}                                  /* the phone's two rows of figures (phone.py shows them); a wide screen keeps the headline and the caption */
