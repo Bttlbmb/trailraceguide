@@ -57,9 +57,9 @@ addEventListener('hashchange',fromFragment);fromFragment();})();
   });
   let selected = null;
 
-  function clock(hours) {
+  function duration(hours) {                      // 'H h MM', as util.duration (a colon is for times of day only)
     const minutes = Math.round(hours * 60);
-    return Math.floor(minutes / 60) + ':' + String(minutes % 60).padStart(2, '0');
+    return Math.floor(minutes / 60) + ' h ' + String(minutes % 60).padStart(2, '0');
   }
 
   function paint() {
@@ -81,7 +81,7 @@ addEventListener('hashchange',fromFragment);fromFragment();})();
         const p = track.percentiles;
         const a = position(p[track.peer ? Math.max(1, lo) : lo]);
         const b = position(p[track.peer ? Math.min(99, hi) : hi]);
-        track.cell.textContent = (clear ? '' : chip.textContent + ' ') + clock(p[lo]) + '–' + clock(p[hi]);
+        track.cell.textContent = (clear ? '' : chip.textContent + ' ') + duration(p[lo]) + ' – ' + duration(p[hi]);
         if (track.count) {
           const total = Number(track.count.dataset.n), share = Math.round(total * (hi - lo) / 100);
           const text = 'about ' + share.toLocaleString('en') + ' of ' + total.toLocaleString('en');
@@ -102,7 +102,7 @@ addEventListener('hashchange',fromFragment);fromFragment();})();
         track.window.style.width = (b - a) + '%';
       }
       chips.forEach((button, index) => button.setAttribute('aria-pressed', selected === index));
-      for (const heading of averages) heading.textContent = chip ? 'Field average' : 'Average';
+      for (const heading of averages) heading.textContent = chip ? 'Average, all finishers' : 'Average';
       for (const heading of headings) heading.textContent = chip ? chip.textContent : 'Middle 80%';
       if (clear) clear.hidden = !chip;
       for (const mark of marks) mark.hidden = true;
