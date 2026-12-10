@@ -285,7 +285,6 @@ if(list)leg(+list.dataset.slow);
     if (activeKey !== key) {
       hero.querySelector('.map-on')?.classList.remove('map-on');
       if (key) hero.querySelector('[data-section="'+key+'"]')?.classList.add('map-on');
-      hero.classList.toggle('map-active', !!key);
       document.querySelector('#p-course .ph-swing.on')?.classList.remove('on');
       if (el?.dataset.k) document.querySelector('#p-course .ph-swing[data-swing="'+el.dataset.k+'"]')?.classList.add('on');
       if (el?.dataset.k) course.dataset.a = el.dataset.k;
