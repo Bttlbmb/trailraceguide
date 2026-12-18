@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><link rel="canonical" href="https://trailraceguide.com/privacy/"><meta property="og:url" content="https://trailraceguide.com/privacy/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:site_name" content="Trail Race Guide"><meta property="og:image" content="https://trailraceguide.com/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Trail Race Guide"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://trailraceguide.com/share.png"><meta name="twitter:image:alt" content="Trail Race Guide"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","@id":"https://trailraceguide.com/privacy/#webpage","url":"https://trailraceguide.com/privacy/","name":"Privacy | Trail Race Guide","description":"How Trail Race Guide counts page views, which services it uses and how to get in touch about privacy.","isPartOf":{"@id":"https://trailraceguide.com/#website"}}]</script><title>Privacy | Trail Race Guide</title><meta name="description" content="How Trail Race Guide counts page views, which services it uses and how to get in touch about privacy."><style>
+:root {
+  --ink: #16323f;
+  --page-muted: #486672;
+  --green: #2f7a57;
+  --green-text: #206a46;                  /* the one green for text, 6.3:1 on white and 5.9:1 on the calendar band */
+  --fs-12:12px;--fs-13:13px;--fs-14:14px;--fs-15:15px;--fs-17:17px;--fs-19:19px;--fs-22:22px;--fs-24:24px;--fs-25:25px;--fs-26:26px;--fs-27:27px;--fs-34:34px;
+  --line: #cfdfe6;
+  --page-width: 1440px;
+  --compact-content-gutter: max(16px, calc((100% - 787px) / 2));
+  --page-gutter: clamp(16px, 4vw, 56px);
+  --section-label-size: 12px;
+  --table-label-size: 12px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: var(--fs-14)/1.45 'Avenir Next','Helvetica Neue',sans-serif; -webkit-font-smoothing: antialiased; }
+.site-frame { max-width: var(--page-width); margin-inline: auto; }
+.page-wrap { padding-inline: var(--page-gutter); }
+.site-foot { padding-block: 18px calc(20px + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-13); line-height: 1.45; color: var(--page-muted); background: #eaf0f1; border-top: 1px solid #aabec2; }
+.site-foot p { margin: 0; text-wrap: balance; }
+.privacy-note a { color: var(--green-text); white-space: nowrap; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.privacy-note a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.page-title { margin: 0; font: 400 clamp(29px, 8vw, 34px)/1.1 'Iowan Old Style','Palatino','Georgia',serif; letter-spacing: -.01em; }
+/* two levels in the title (8 Dec 2026, T1): the event as a small green line, the course alone in the large serif; the h1 still holds both, the dot between them is not shown */
+.page-title .ts { display: none; }
+.page-title .tn { display: block; }
+.page-title .tn:first-child { margin-bottom: 8px; font: 600 var(--fs-15)/1.2 'Avenir Next','Helvetica Neue',sans-serif; letter-spacing: .01em; color: var(--green-text); }
+.page-intro { padding-top: 22px; background: #e3f0f8; }
+.site-bar { background: #fff; border-bottom: 1px solid var(--line); }
+.site-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 0 16px; min-height: 49px; }
+.site-wordmark { display: inline-flex; align-items: center; gap: 9px; font: 400 var(--fs-19) 'Iowan Old Style','Palatino','Georgia',serif; letter-spacing: .01em; white-space: nowrap; }
+.site-wordmark .mk { display: block; width: 24px; height: 24px; flex: none; }
+a.site-wordmark { color: inherit; text-decoration: none; }
+a.site-wordmark:hover { text-decoration: underline; }
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 10px 14px; background: #fff; color: var(--ink); }
+.skip-link:focus { left: 8px; top: 8px; }
+.site-bar a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.site-bar {position:relative;z-index:5}
+.site-wordmark {flex-shrink:0}
+.course-nav {flex:1;min-width:0;position:relative;display:flex;justify-content:flex-end}
+.course-inline,.course-list {display:flex;align-items:center;gap:6px}
+.course-nav span {font-size:var(--fs-13);font-weight:600;margin-right:5px}
+/* courses without a guide yet are plain text; only a real link keeps its box */
+.course-inline {width:max-content;max-width:100%;flex-wrap:wrap;align-items:flex-start;gap:7px 14px;padding-block:7px}
+/* Keep the wrapped links measurable at the available width while the dropdown is shown. */
+.course-nav:not(.courses-fit) .course-inline {
+  position:absolute;inset:0 0 auto auto;visibility:hidden;overflow:clip
+}
+.course-nav :is(a,button,summary) {font:600 var(--fs-13)/1.2 'Avenir Next','Helvetica Neue',sans-serif;color:var(--green-text);background:#f7faf8;border:1px solid #6b8a7b;
+  border-radius:8px;padding:7px 10px;white-space:nowrap;text-decoration:none}
+/* the event's courses (3 Dec 2026, L3): a quiet label, then one line per course, name and the organiser's distance, thin dividers between, this course bold green and not a link */
+.course-nav a {display:inline-flex;align-items:baseline;gap:6px;background:none;border:0;border-radius:0;padding:6px 12px;font-weight:500;color:var(--ink)}
+.course-nav a small {font:400 var(--fs-13)/1.2 'Avenir Next','Helvetica Neue',sans-serif;color:var(--page-muted)}
+.course-nav a.cur {font-weight:700;color:var(--green-text)}
+.course-nav a.cur small {color:var(--green-text)}
+.course-inline {gap:0}
+.course-inline a + a {border-left:1px solid var(--line)}
+.course-inline > span.course-label {align-self:center;margin:0 18px 0 0;font-weight:400;color:var(--page-muted)}
+.course-nav em.no-guide {font-style:normal;font-size:var(--fs-13);color:var(--page-muted)}
+.course-inline > span.no-guide-label {margin-left:18px;font-weight:500;color:var(--page-muted)}
+.course-inline > span.no-guide-label,.course-inline > em.no-guide {align-self:center}.course-inline > em.no-guide {margin-left:6px}      /* the row is top-aligned for wrapping links; the plain-text note sits on the links' centre line (29 Nov 2026) */
+.course-nav details {position:relative}
+.course-nav.courses-fit details {display:none}
+.course-nav summary {display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;list-style:none}
+/* the chooser is a soft tinted tab, not an outlined button (29 Nov 2026, P4 B): 34 px drawn inside the 44 px target by a transparent 5 px border top and bottom */
+.course-nav summary {border:0;border-block:5px solid transparent;background:#edf4f0;background-clip:padding-box;border-radius:8px;padding:0 14px}
+.course-nav summary {max-width:min(48vw,220px)}
+.course-nav summary .cur-name {margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.course-nav summary .cur-word {margin:0;font-weight:400;color:var(--page-muted)}        /* the closed chooser reads "Courses  60K" (8 Dec 2026, H2) */
+.course-nav summary::-webkit-details-marker {display:none}
+.course-nav summary:after {content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.course-nav details[open] summary:after {transform:translateY(2px) rotate(225deg)}
+.course-list {position:absolute;top:calc(100% + 4px);right:0;width:max-content;max-width:min(270px,88vw);flex-wrap:wrap;
+  padding:12px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 3px 9px #16323f15}
+.course-list span {width:100%}
+.course-list a {display:flex;width:100%;min-height:44px;padding-block:0;align-items:center;justify-content:space-between;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+/* the phone's course list (8 Dec 2026, H4 C): no heading, a tick column, names on one left edge, whole kilometres on the right edge with at least 18 px between */
+.course-list {padding:4px 16px}
+.course-list a {gap:0;padding-inline:0}
+.course-list a + a {border-top:1px solid var(--line)}
+.course-list .tk {flex:none;display:inline-flex;width:22px;color:var(--green-text)}
+.course-list .nm {flex:1;min-width:0}
+.course-list a small {flex:none;margin-left:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (width > 1000px) {
+  .site-bar-inner:has(.courses-fit) .site-wordmark {align-self:flex-start;margin-block-start:7px;min-height:32px}
+}
+@media (max-width:1000px) {
+  .course-nav {flex:0 0 auto;margin-inline-start:auto}
+  .course-inline {display:none}
+  .course-nav.courses-fit details {display:block}
+}
+@media (width < 1240px) {
+  .page-title { font-size:var(--fs-27); }
+}
+@media (max-width: 575px) {
+  .site-bar-inner { gap:6px 18px; }        /* 18 px of air between the wordmark and the chooser (8 Dec 2026, H2) */
+  .page-title .tn:first-child { font-size: var(--fs-14); }
+}
+@media (max-width: 399px) {
+  .course-nav summary .cur-word {display:none}        /* the closed chooser is too wide for 360 px, and for 385 to 392 px with the longest names (Bucovina Four Summits), with the word: the name and the chevron stay, the label names the control (8 Dec 2026, W1; widened 9 Dec 2026, S3) */
+}
+@media (max-width: 359px) {
+  .site-bar-inner {padding-inline:10px;flex-wrap:wrap}
+  .site-bar-inner .site-wordmark {font-size:var(--fs-17);gap:5px}
+  .course-nav summary {padding-inline:7px}
+}
+
+body { background: #f9fcfc; color-scheme: only light; }
+.site-frame { min-height: 100vh; display: flex; flex-direction: column; background: #e4f1e9; }
+.page-intro { padding-bottom: 10px; }
+main { flex: 1; }
+.notice { padding-block: 18px 32px; font-size: var(--fs-15); }
+/* Match the guides' Sources section without narrowing the shared header and footer. */
+.notice section { max-width: 77ch; }
+.notice h2 { margin: 0 0 8px; font: 400 var(--fs-26)/1.2 'Iowan Old Style','Palatino','Georgia',serif; }
+.notice p { margin: 0; text-wrap: pretty; }
+.notice section + section, .notice .updated { margin-top: 24px; }
+.notice p + p { margin-top: 10px; }
+.notice .updated { color: var(--page-muted); font-size: var(--fs-13); }
+.notice a { color: var(--green-text); font-weight: 600; text-underline-offset: 2px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+.notice a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+@media (width < 1240px) {
+  .notice { padding-block: 14px 24px; font-size: var(--fs-14); }
+  .notice h2 { font-size: var(--fs-22); }
+}
+</style></head><body><div class="site-frame"><a class="skip-link" href="#main">Skip to content</a><header class="site-bar"><div class="site-bar-inner page-wrap"><a class="site-wordmark" href="../"><svg class="mk" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs><rect width="64" height="64" rx="14" fill="#e3f0f8"/><g clip-path="url(#r)"><path d="M0,26 C10,18 18,22 26,16 S44,14 52,22 S60,20 64,22 L64,64 L0,64 Z" fill="#d3e6f2"/><path d="M0,26 C10,18 18,22 26,16 S44,14 52,22 S60,20 64,22" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.3"/><path d="M0,34 C12,26 22,32 32,24 S50,26 64,30 L64,64 L0,64 Z" fill="#b9dcd8"/><path d="M0,34 C12,26 22,32 32,24 S50,26 64,30" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.3"/><path d="M0,42 C10,38 22,42 34,34 S54,38 64,40 L64,64 L0,64 Z" fill="#9ccfbb"/><path d="M0,42 C10,38 22,42 34,34 S54,38 64,40" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.3"/><path d="M0,50 C14,46 26,52 38,46 S54,48 64,50 L64,64 L0,64 Z" fill="#79bd9b"/><path d="M0,50 C14,46 26,52 38,46 S54,48 64,50" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.3"/></g><path d="M6,46 C16,43 21,31 30,32 S42,40 48,27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M6,46 C16,43 21,31 30,32 S42,40 48,27" fill="none" stroke="#16323f" stroke-width="4.2" stroke-linecap="round"/><circle cx="51" cy="21" r="5.2" fill="#fff" stroke="#16323f" stroke-width="3.6"/></svg><span>Trail Race Guide</span></a></div></header><main id="main"><div class="page-intro"><h1 class="page-title page-wrap">Privacy</h1></div><svg viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" style="display:block;width:100%;height:26px;overflow:visible;background:#e4f1e9"><path transform="translate(0,33)" d="M0,-10 L0,10 C300,32 560,2 860,18 S1230,28 1440,8 L1440,-10 Z" fill="#e4f1ee"/><path transform="translate(0,33)" d="M0,10 C300,32 560,2 860,18 S1230,28 1440,8" fill="none" stroke="#16323f" stroke-opacity=".08"/><path transform="translate(0,21)" d="M0,-10 L0,10 C300,32 560,2 860,18 S1230,28 1440,8 L1440,-10 Z" fill="#e3f0f1"/><path transform="translate(0,21)" d="M0,10 C300,32 560,2 860,18 S1230,28 1440,8" fill="none" stroke="#16323f" stroke-opacity=".08"/><path transform="translate(0,10)" d="M0,-10 L0,10 C300,32 560,2 860,18 S1230,28 1440,8 L1440,-10 Z" fill="#e3f0f5"/><path transform="translate(0,10)" d="M0,10 C300,32 560,2 860,18 S1230,28 1440,8" fill="none" stroke="#16323f" stroke-opacity=".08"/><path d="M0,-10 L0,10 C300,32 560,2 860,18 S1230,28 1440,8 L1440,-10 Z" fill="#e3f0f8"/><path d="M0,10 C300,32 560,2 860,18 S1230,28 1440,8" fill="none" stroke="#16323f" stroke-opacity=".07"/></svg>
+<div class="page-wrap notice">
+  <section>
+    <h2>Website statistics</h2>
+    <p>The website does not use tracking cookies or tracking pixels, and it does not create visitor profiles.</p>
+    <p>The website counts how often each page is viewed. Where available, the statistics also show which countries visitors come from and which websites referred them.</p>
+    <p>These statistics are stored as daily totals without IP addresses or individual visitor identifiers.</p>
+  </section>
+  <section>
+    <h2>Hosting, email, and security</h2>
+    <p>The website is hosted on <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> and delivered through <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>. Both services may store IP addresses for security purposes. Cloudflare may also use security cookies.</p>
+    <p><a href="https://www.fastmail.com/policies/privacy/">Fastmail</a> handles email for Trail Race Guide.</p>
+    <p>All three providers may process information in different countries.</p>
+  </section>
+  <section>
+    <h2>Your rights</h2>
+    <p>You can request a copy of your personal information or ask for it to be corrected or deleted.</p>
+  </section>
+  <section>
+    <h2>Contact</h2>
+    <p>Trail Race Guide is run by Max Nurnus. For any questions, get in touch via <a href="mailto:hello@trailraceguide.com">hello@trailraceguide.com</a>.</p>
+  </section>
+  <p class="updated">Last updated <time datetime="2026-12-18">December 18, 2026</time></p>
+</div>
+</main><footer role="contentinfo" class="site-foot"><div class="page-wrap"><p>Trail Race Guide is an independent project.</p><p>It is not affiliated with, or endorsed by, any race, organiser or data provider.</p></div></footer></div></body></html>
